@@ -249,6 +249,44 @@ elif bld.is_obelix():
         ],
     )
 
+elif bld.is_hspi():
+    bld(
+        name='drivers',
+        use=[
+            'driver_ambient_light',
+            'driver_backlight',
+            'driver_battery',
+            'driver_button',
+            'driver_display',
+            'driver_gpio',
+            'driver_flash',
+            'driver_gpio_defaults',
+            'driver_hrm',
+            'driver_i2c',
+            'driver_accel',
+            'driver_mag',
+            'driver_mcu',
+            'driver_mpu',
+            'driver_otp',
+            'driver_periph_config',
+            'driver_pmic',
+            'driver_pwr',
+            'driver_qspi',
+            'driver_rc10k',
+            'driver_rng',
+            'driver_rtc',
+            'driver_task_watchdog',
+            'driver_temperature',
+            'driver_touch',
+            'driver_uart',
+            'driver_vibe',
+            'driver_pwm',
+            'driver_mic',
+            'driver_touch',
+            'driver_audio',
+        ],
+    )
+
 elif bld.is_getafix():
     bld(
         name='drivers',
@@ -1154,7 +1192,7 @@ if bld.is_tintin() or bld.is_snowy_compatible() or bld.is_cutts() or bld.is_robe
         ],
     )
 
-if bld.is_asterix() or bld.is_obelix() or bld.is_getafix():
+if bld.is_asterix() or bld.is_obelix() or bld.is_getafix() or bld.is_hspi():
     bld.objects(
         name='driver_mag',
         source=[

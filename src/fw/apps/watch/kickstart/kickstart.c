@@ -26,6 +26,7 @@
 #define SNOWY_SCREEN_RES (PBL_DISPLAY_WIDTH == 144 && PBL_DISPLAY_HEIGHT == 168)
 #define SPALDING_SCREEN_RES (PBL_DISPLAY_WIDTH == 180 && PBL_DISPLAY_HEIGHT == 180)
 #define GETAFIX_SCREEN_RES (PBL_DISPLAY_WIDTH == 260 && PBL_DISPLAY_HEIGHT == 260)
+#define HSPI_SCREEN_RES (PBL_DISPLAY_WIDTH == 390 && PBL_DISPLAY_HEIGHT == 450)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // UI Utils

@@ -56,6 +56,7 @@ RUNNERS = {
     'obelix_dvt': ['sftool'],
     'obelix_pvt': ['sftool'],
     'obelix_bb2': ['sftool'],
+    'hspi': ['sftool'],
     'getafix_evt': ['sftool'],
     'getafix_dvt': ['sftool'],
 }
@@ -88,6 +89,7 @@ def run_arm_gdb(ctx, elf_node, cmd_str="", target_server_port=3333):
 def options(opt):
     opt.load('pebble_arm_gcc', tooldir='waftools')
     opt.load('show_configure', tooldir='waftools')
+    opt.load('clang_compilation_database', tooldir='waftools')
     opt.recurse('applib-targets')
     opt.recurse('tests')
     opt.recurse('src/bluetooth-fw')
@@ -123,6 +125,7 @@ def options(opt):
                              'obelix_dvt',
                              'obelix_pvt',
                              'obelix_bb2',
+                             'hspi',
                              'getafix_evt',
                              'getafix_dvt',
                             ],
@@ -459,6 +462,7 @@ def configure(conf):
     # Has to be 'waftools.gettext' as unadorned 'gettext' will find the gettext
     # module in the standard library.
     conf.load('waftools.gettext')
+    conf.load('clang_compilation_database', tooldir='waftools')
 
     conf.recurse('platform')
 
@@ -519,7 +523,7 @@ def configure(conf):
     elif conf.is_silk() and conf.options.board != 'silk_flint':
         conf.env.PLATFORM_NAME = 'diorite'
         conf.env.MIN_SDK_VERSION = 2
-    elif conf.is_cutts() or conf.is_robert() or conf.is_obelix():
+    elif conf.is_cutts() or conf.is_robert() or conf.is_obelix()  or conf.is_hspi():
         conf.env.PLATFORM_NAME = 'emery'
         conf.env.MIN_SDK_VERSION = 3
     elif conf.is_asterix() or conf.options.board == 'silk_flint':
@@ -542,7 +546,7 @@ def configure(conf):
         conf.env.MICRO_FAMILY = 'STM32F7'
     elif conf.is_asterix():
         conf.env.MICRO_FAMILY = 'NRF52840'
-    elif conf.is_obelix() or conf.is_getafix():
+    elif conf.is_obelix() or conf.is_getafix() or conf.is_hspi():
         conf.env.MICRO_FAMILY = 'SF32LB52'
     else:
         conf.fatal('No micro family specified for {}!'.format(conf.options.board))
@@ -595,7 +599,7 @@ def configure(conf):
     elif bt_board in ('silk_bb2', 'silk', 'robert_bb2', 'robert_evt'):
         conf.env.bt_controller = 'da14681-01'
         conf.env.append_value('DEFINES', ['BT_CONTROLLER_DA14681'])
-    elif conf.is_obelix() or conf.is_getafix():
+    elif conf.is_obelix() or conf.is_getafix() or conf.is_hspi():
         conf.env.bt_controller = 'sf32lb52'
         conf.env.append_value('DEFINES', ['BT_CONTROLLER_SF32LB52'])
     else:

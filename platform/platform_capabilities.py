@@ -401,6 +401,38 @@ board_capability_dicts = [
         },
     },
     {
+        'boards': [ 'hspi' ],
+        'capabilities':
+        {
+            'HAS_APP_GLANCES',
+            'HAS_HEALTH_TRACKING',
+            'HAS_ROCKY_JS',
+            'HAS_LAUNCHER4',
+            # 'HAS_PMIC',
+            'HAS_SDK_SHELL4',
+            'HAS_SPRF_V3',
+            'HAS_TEMPERATURE',
+            'HAS_TIMELINE_PEEK',
+            'HAS_VIBE_SCORES',
+            'HAS_WEATHER',
+            'HAS_PUTBYTES_PREACKING',
+            # 'HAS_VIBE_AW86225',
+            'HAS_FLASH_OTP',
+            # 'HAS_MICROPHONE',
+            'HAS_TOUCHSCREEN',
+            # 'HAS_BUILTIN_HRM',
+            'HAS_ALS_W1160',
+            # 'HAS_MAGNETOMETER',
+            'HAS_PBLBOOT',
+            # 'HAS_DYNAMIC_BACKLIGHT',
+            # 'HAS_COLOR_BACKLIGHT',
+            'HAS_SPEAKER',
+            # 'HAS_ACCEL_SENSITIVITY',
+            'HAS_APP_SCALING',
+            # 'HAS_ORIENTATION_MANAGER'
+        },
+    },
+    {
         'boards': [ 'getafix_evt', 'getafix_dvt' ],
         'capabilities':
         {

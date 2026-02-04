@@ -212,7 +212,7 @@ static const CertificationIds * prv_get_certification_ids(void) {
 #elif PLATFORM_ASTERIX
   // TODO: add real certification ids
   return &s_certification_ids_fallback;
-#elif PLATFORM_OBELIX
+#elif PLATFORM_OBELIX || PLATFORM_HSPI
   return &s_certification_ids_obelix;
 #else
   return &s_certification_ids_fallback;

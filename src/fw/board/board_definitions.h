@@ -58,6 +58,8 @@
 #include "boards/board_obelix.h"
 #elif BOARD_GETAFIX_EVT || BOARD_GETAFIX_DVT
 #include "boards/board_getafix.h"
+#elif BOARD_HSPI
+#include "boards/board_hspi.h"
 #else
 #error "Unknown board definition"
 #endif
